@@ -12,8 +12,8 @@ window.PATHFORGE_CONFIG = {
   // Leave empty until you have it.
   turnstileSiteKey: "0x4AAAAAAFoWffxbChZcLBbH",
 
-  // Naira per 1 US dollar, to show "About N..." under the prices.
-  // Update it now and then. Leave 0 to hide.
+  // Naira per 1 US dollar. Only used on the Buy page if the live exchange rate
+  // can't be loaded. Leave 0 to hide the estimate in that case.
   ngnPerUsd: 0,
 
   // Link to your demo video on YouTube (guide part G). Leave "" to hide.
@@ -37,16 +37,22 @@ window.PATHFORGE_CONFIG = {
 
   // VirusTotal: scan PathForgeCAM_Windows.zip at virustotal.com, then paste the report
   // link here (it starts with https://www.virustotal.com/). Leave "" to hide the link.
-  virusTotalUrl: "https://www.virustotal.com/gui/file/e181df0d109388662eef1e578a9b72613c875b37e4b29806ee3d5e0bfc79788c/detection",
+  virusTotalUrl: "",          // 5.0: scan the new zip at virustotal.com and paste the report link
 
   // FREE DOWNLOAD (see RELEASE_GUIDE.md in the software folder).
   // Set downloadReady to true once the zip is uploaded to the GitHub release,
   // and paste the code from PathForgeCAM_Windows.zip.sha256.txt.
   downloadReady: true,
   downloadUrl: "https://github.com/oluwaseyi0806/pathforge-website/releases/latest/download/PathForgeCAM_Windows.zip",
-  downloadVersion: "4.7 Free Beta",
-  downloadSizeMb: 70,         // e.g. 95 - shown on the button; 0 hides it
-  downloadSha256: "7B3D144C56BA12A036200D784EDA86E87047E4A9C56FA6C8613979C9743AF3EC",
+  downloadVersion: "5.0",
+  // The installer (PathForgeCAM_Setup.exe). When installerUrl is set, the big button
+  // downloads the installer and a small link offers the zip. Paste the code from
+  // PathForgeCAM_Setup.exe.sha256.txt (only the long letters-and-numbers part).
+  installerUrl: "",          // set to .../releases/latest/download/PathForgeCAM_Setup.exe once the installer is uploaded
+  installerSizeMb: 0,
+  installerSha256: "",
+  downloadSizeMb: 68,         // e.g. 95 - shown on the button; 0 hides it
+  downloadSha256: "FEC177B0F9C70F448C90EA7DF4D79A4FD32C70E7083C6737CBEBA5EFC18D0AD7",
 
   // Visitor statistics. Turn on in Vercel first (guide part H), then set true.
   vercelAnalytics: false

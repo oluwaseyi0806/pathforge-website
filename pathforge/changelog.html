@@ -31,6 +31,8 @@
       <a class="wide" href="features.html">Features</a>
       <a class="wide" href="docs.html">Docs</a>
       <a class="wide" href="changelog.html" aria-current="page">Changelog</a>
+      <a class="wide" href="buy.html">Pricing</a>
+      <a class="wide" href="buy.html">Pricing</a>
       <a class="btn sm" href="index.html#download">Download free</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -48,12 +50,13 @@
   </div>
   <nav aria-label="Menu links">
     <a href="index.html">Home</a>
-    <a href="index.html#whatsnew">What's new in 4.7</a>
+    <a href="index.html#whatsnew">What's new in 5.0</a>
     <a href="index.html#player">Live G-code demo</a>
     <a href="features.html">Features</a>
     <a href="docs.html">Docs and guides</a>
     <a href="changelog.html" aria-current="page">Changelog</a>
     <a href="showcase.html">Showcase</a>
+    <a href="buy.html">Pricing and buying</a>
     <a href="index.html#download">Download</a>
     <a href="index.html#updates">Update emails</a>
     <a href="index.html#faq">FAQ</a>
@@ -72,10 +75,23 @@
   </section>
   <section>
     <div class="wrap">
+      <h2 class="ask-sr">All versions</h2>
       <ol class="timeline" reversed>
       <li class="reveal">
-        <div class="ver"><b>4.7</b><span>November 2026</span><span class="latest">LATEST</span></div>
-        <div><h3>3D viewer and holder check</h3><ul><li>New 3D G-code viewer: the block is cut in 3D with the real tool (flutes, shank and holder), view buttons, operations list and live readout. Works offline, nothing is uploaded</li><li>Viewer safety check: rapids through material, shank and holder hits, clamp zones, cutting below the stock, spindle off, missing feed, very heavy cuts</li><li>Setup sheet: where zero is, work offset, travel used, first move, tool reach and a checklist</li><li>Tool load on every move, and load colours on the path</li><li>Realistic cutting time: speeding up and slowing down at every corner, per machine</li><li>Reads more G-code from other CAM programs: G91, G18/G19 arcs, G73/G82/G84/G85/G89, G54-G59 with G10</li><li>Holder and shank collision check in the app (set flute length, stickout and holder size)</li><li>Fix: arc radius at start and end now matches within 0.001 mm (GRBL could alarm)</li><li>Fix: rapids no longer clip the strip of stock beside a clamp with centre zero; clamp zones correct in inch jobs</li><li>145 automatic checks and a 56-job machine safety audit before every release</li></ul><p class="hash js-hash-wrap" hidden>SHA-256 <span class="js-hash"></span></p></div>
+        <div class="ver"><b>5.0</b><span>December 2026</span><span class="latest">LATEST</span></div>
+        <div><h3>Ready to buy</h3><ul><li>14-day free trial with every feature; after it, parts still open and G-code still plays</li><li>Licence keys: Help &gt; Licence, paste, Activate. Checked offline, no internet needed</li><li>Each program says in its header which licence made it</li><li>Remembers your machine, tool, feeds, zero and strategy for next time</li><li>Job files (.pfjob): the part and every setting in one file; Recent files menu</li><li>Self-test of the finished program now also checks the licence system</li></ul><p class="hash js-hash-wrap" hidden>SHA-256 <span class="js-hash"></span></p></div>
+      </li>
+      <li class="reveal">
+        <div class="ver"><b>4.9</b><span>December 2026</span></div>
+        <div><h3>Professional look</h3><ul><li>New perspective 3D view drawn by the graphics card: solid lit part, crisp edges, floor grid, see-through stock, clamp zones, X Y Z at the work zero and an axis gizmo</li><li>Mouse: left-drag turns, right-drag moves, wheel zooms to the cursor, double-click fits; Iso, Top, Front, Right and Fit buttons</li><li>Toolpath preview in the same 3D view, with a colour legend</li><li>Cleaner window: numbered steps, equal spacing, menu bar with shortcuts, status bar; unused buttons removed</li><li>PCs without OpenGL 3.3 keep the previous view automatically</li></ul></div>
+      </li>
+      <li class="reveal">
+        <div class="ver"><b>4.8</b><span>November 2026</span></div>
+        <div><h3>Exact final check</h3><ul><li>Every job is checked again with exact geometry: the real tool shape against the real triangles of the part, every 0.05 mm, to 0.0001 mm</li><li>More than 0.005 mm = FAILED; the result is written in the G-code header and shown in the G-code player and 3D viewer</li></ul></div>
+      </li>
+      <li class="reveal">
+        <div class="ver"><b>4.7</b><span>November 2026</span></div>
+        <div><h3>3D viewer and holder check</h3><ul><li>New 3D G-code viewer: the block is cut in 3D with the real tool (flutes, shank and holder), view buttons, operations list and live readout. Works offline, nothing is uploaded</li><li>Viewer safety check: rapids through material, shank and holder hits, clamp zones, cutting below the stock, spindle off, missing feed, very heavy cuts</li><li>Setup sheet: where zero is, work offset, travel used, first move, tool reach and a checklist</li><li>Tool load on every move, and load colours on the path</li><li>Realistic cutting time: speeding up and slowing down at every corner, per machine</li><li>Reads more G-code from other CAM programs: G91, G18/G19 arcs, G73/G82/G84/G85/G89, G54-G59 with G10</li><li>Holder and shank collision check in the app (set flute length, stickout and holder size)</li><li>Fix: arc radius at start and end now matches within 0.001 mm (GRBL could alarm)</li><li>Fix: rapids no longer clip the strip of stock beside a clamp with centre zero; clamp zones correct in inch jobs</li><li>145 automatic checks and a 56-job machine safety audit before every release</li></ul><p class="hash">SHA-256 7B3D144C56BA12A036200D784EDA86E87047E4A9C56FA6C8613979C9743AF3EC</p></div>
       </li>
       <li class="reveal">
         <div class="ver"><b>4.6</b><span>November 2026</span></div>
@@ -106,13 +122,13 @@
         <p>CAM for 3-axis mills and routers. Every program is cut on a virtual block before it reaches your machine.</p>
         <p id="wa-line">WhatsApp: <b id="wa"></b></p>
       </div>
-      <div><h2>Product</h2><ul><li><a href="index.html#whatsnew">What's new</a></li><li><a href="features.html">Features</a></li><li><a href="index.html#player">Live demo</a></li><li><a href="changelog.html" aria-current="page">Changelog</a></li><li><a href="index.html#download">Download</a></li></ul></div>
+      <div><h2>Product</h2><ul><li><a href="index.html#whatsnew">What's new</a></li><li><a href="features.html">Features</a></li><li><a href="index.html#player">Live demo</a></li><li><a href="changelog.html" aria-current="page">Changelog</a></li><li><a href="buy.html">Pricing</a></li><li><a href="index.html#download">Download</a></li></ul></div>
       <div><h2>Learn</h2><ul><li><a href="docs.html">Docs and guides</a></li><li><a href="docs.html#start">Getting started</a></li><li><a href="docs.html#first-cut">First cut checklist</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#testpack">Free STL test pack</a></li></ul></div>
       <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund.html">Refund policy</a></li></ul></div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 PathForge CAM</span>
-      <span>Free beta until 31 January 2027</span>
+      <span>Free 14-day trial · licences from $0</span>
     </div>
   </div>
 </footer>

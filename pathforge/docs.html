@@ -31,6 +31,7 @@
       <a class="wide" href="features.html">Features</a>
       <a class="wide" href="docs.html" aria-current="page">Docs</a>
       <a class="wide" href="changelog.html">Changelog</a>
+      <a class="wide" href="buy.html">Pricing</a>
       <a class="btn sm" href="index.html#download">Download free</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -48,12 +49,13 @@
   </div>
   <nav aria-label="Menu links">
     <a href="index.html">Home</a>
-    <a href="index.html#whatsnew">What's new in 4.7</a>
+    <a href="index.html#whatsnew">What's new in 5.0</a>
     <a href="index.html#player">Live G-code demo</a>
     <a href="features.html">Features</a>
     <a href="docs.html" aria-current="page">Docs and guides</a>
     <a href="changelog.html">Changelog</a>
     <a href="showcase.html">Showcase</a>
+    <a href="buy.html">Pricing and buying</a>
     <a href="index.html#download">Download</a>
     <a href="index.html#updates">Update emails</a>
     <a href="index.html#faq">FAQ</a>
@@ -75,6 +77,7 @@
       <nav class="toc" aria-label="On this page">
         <b>On this page</b>
         <a href="#start">Getting started</a>
+        <a href="#licence">Trial and licence key</a>
         <a href="#requirements">System requirements</a>
         <a href="#verify">Check your download is genuine</a>
         <a href="#zero">Setting zero on your machine</a>
@@ -91,15 +94,25 @@
       <article id="start">
         <h2>Getting started</h2>
         <ol>
-          <li><b>Download</b> PathForge CAM from the <a href="index.html#download">download section</a> and unzip the folder anywhere, for example in Documents.</li>
-          <li><b>Open</b> <code>PathForgeCAM.exe</code>. No installer and no admin rights are needed. Read the safety notice, tick the box and start.</li>
+          <li><b>Download</b> PathForge CAM from the <a href="index.html#download">download section</a> unzip the folder anywhere, for example in Documents, and open <code>PathForgeCAM.exe</code>. No admin rights are needed. Read the safety notice, tick the box and start.</li>
           <li><b>Import STL</b> (left panel). If the part arrives upside down or lying on its side, use <b>Flip upside down</b> or <b>Y-up STL &rarr; Z-up</b>.</li>
           <li><b>Pick your machine</b> (right panel): Tormach, Haas, GRBL or Mach3/Mach4.</li>
           <li><b>Set up the job</b>: tool, feeds, stock size and <b>where zero is</b>. The easiest way is <b>Tool library / feeds</b>.</li>
           <li><b>Choose a strategy</b> (Full Job is the best start) and press <b>Generate G-Code</b>.</li>
           <li><b>Read the check.</b> Save only when it says PASSED. Press <b>Play G-code</b> to watch it first.</li>
+          <li><b>Save the job</b> with File &gt; Save job... to keep the part and every setting for next time.</li>
         </ol>
         <p class="tip ok">Every number on screen is the same number that goes into the G-code. The white dot is X0 Y0 Z0.</p>
+      </article>
+      <article id="licence">
+        <h2>Trial and licence key</h2>
+        <p>Every feature works for 14 days from the first start. After that, parts still open and G-code still plays, but Generate and Save need a licence key.</p>
+        <ol>
+          <li><a href="buy.html">Order a licence</a>: Academic is free for students and teachers; Personal and Business are paid once, in US dollars, by bank transfer.</li>
+          <li>You get the key by email. It starts with <code>PFK1-</code>.</li>
+          <li>In PathForge: <b>Help &gt; Licence...</b> (or click the licence text in the status bar), paste the key, click <b>Activate</b>.</li>
+        </ol>
+        <p>The key is checked on your computer, with no internet. Moving to a new PC? Use <b>Remove the key from this PC</b> in the same window on the old one, then activate on the new one.</p>
       </article>
       <article id="requirements">
         <h2>System requirements</h2>
@@ -210,7 +223,7 @@
         <table><tbody>
           <tr><th scope="row">The check says FAILED</th><td>Read the first error: it names the line. Common fixes: a smaller stepdown, a smaller tool, more stock margin, or moving a clamp zone.</td></tr>
           <tr><th scope="row">The part is upside down</th><td>Use Flip upside down, or Y-up STL &rarr; Z-up.</td></tr>
-          <tr><th scope="row">"The beta has ended"</th><td>The free beta ends on 31 January 2027. Download the newest version.</td></tr>
+          <tr><th scope="row">"Your 14-day trial has ended"</th><td>Parts still open and G-code still plays. To generate G-code again, <a href="buy.html">get a licence key</a> and paste it in Help &gt; Licence.</td></tr><tr><th scope="row">"The key is not valid" or "damaged"</th><td>Copy the whole key from the email, from PFK1- to the end. Spaces and line breaks don't matter.</td></tr><tr><th scope="row">"The beta has ended" (4.x)</th><td>The 4.x beta ended on 31 January 2027. Download version 5.0.</td></tr>
           <tr><th scope="row">Something crashed</th><td>Send <code>%APPDATA%\PathForge\error_log.txt</code> to us on WhatsApp with a short description.</td></tr>
         </tbody></table>
       </article>
@@ -226,13 +239,13 @@
         <p>CAM for 3-axis mills and routers. Every program is cut on a virtual block before it reaches your machine.</p>
         <p id="wa-line">WhatsApp: <b id="wa"></b></p>
       </div>
-      <div><h2>Product</h2><ul><li><a href="index.html#whatsnew">What's new</a></li><li><a href="features.html">Features</a></li><li><a href="index.html#player">Live demo</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="index.html#download">Download</a></li></ul></div>
+      <div><h2>Product</h2><ul><li><a href="index.html#whatsnew">What's new</a></li><li><a href="features.html">Features</a></li><li><a href="index.html#player">Live demo</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="buy.html">Pricing</a></li><li><a href="index.html#download">Download</a></li></ul></div>
       <div><h2>Learn</h2><ul><li><a href="docs.html" aria-current="page">Docs and guides</a></li><li><a href="docs.html#start">Getting started</a></li><li><a href="docs.html#first-cut">First cut checklist</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#testpack">Free STL test pack</a></li></ul></div>
       <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund.html">Refund policy</a></li></ul></div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 PathForge CAM</span>
-      <span>Free beta until 31 January 2027</span>
+      <span>Free 14-day trial · licences from $0</span>
     </div>
   </div>
 </footer>

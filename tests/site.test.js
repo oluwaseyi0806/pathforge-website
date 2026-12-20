@@ -7,10 +7,12 @@ const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..', 'pathforge');
 const SHOTS = process.env.SHOTS || '';   // set SHOTS=folder to save screenshots
 const TYPES = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.webp':'image/webp', '.png':'image/png', '.nc':'text/plain', '.mp4':'video/mp4' };
-let signupStatus = 200, signupBody = { ok: true };
+let signupStatus = 200, signupBody = { ok: true }, lastOrder = null;
 const srv = http.createServer((req, res) => {
   const u = req.url.split('?')[0];
   if (u === '/api/signup') { setTimeout(() => { res.writeHead(signupStatus, {'Content-Type':'application/json'}); res.end(JSON.stringify(signupBody)); }, 600); return; }
+  if (u === '/api/order') { let b = ''; req.on('data', c => b += c); req.on('end', () => { lastOrder = JSON.parse(b || '{}'); setTimeout(() => { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify(lastOrder.plan === 'Academic' ? { ok: true, reference: 'PF-ABC234', amountUsd: 0, bank: null } : { ok: true, reference: 'PF-ABC234', amountUsd: 299, bank: { accountName: 'Test Name', accountNumber: '0000000000', swift: 'TESTNGLA' } })); }, 300); }); return; }
+  if (u === '/api/rates') { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ base: 'USD', updated: 'Sun, 20 Dec 2026 00:02:31 +0000', rates: { NGN: 1500, EUR: 0.9, GHS: 15 } })); return; }
   if (u === '/api/ask') { setTimeout(() => { res.writeHead(200, {'Content-Type':'application/json'}); res.end(JSON.stringify({ answer: 'Test answer.' })); }, 800); return; }
   const f = path.join(ROOT, u === '/' ? 'index.html' : u);
   fs.readFile(f, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, {'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream'}); res.end(d); });
@@ -30,18 +32,21 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m); console.log((c ?
     return p;
   }
   // layout, contrast, touch targets on every page, 3 widths, light + dark
-  for (const scheme of ['light', 'dark']) for (const w of [375, 768, 1280]) for (const pg of ['index', 'features', 'docs', 'changelog', 'showcase', 'about', 'privacy', 'terms', 'refund']) {
+  for (const scheme of ['light', 'dark']) for (const w of [375, 768, 1280]) for (const pg of ['index', 'features', 'docs', 'changelog', 'showcase', 'about', 'privacy', 'terms', 'refund', 'buy']) {
     const p = await page(w, scheme);
     await p.goto(`http://localhost:8099/${pg}.html`); await p.waitForTimeout(300);
     const sw = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     ok(sw <= 0, `${pg} ${w} ${scheme}: no sideways scroll (${sw})`);
+    // show every fade-in section at its final look before checking colours
+    await p.evaluate(() => document.querySelectorAll('.reveal').forEach(e => { e.style.transition = 'none'; e.classList.add('is-in'); }));
+    await p.waitForTimeout(50);
     await p.addScriptTag({ content: axe });
     const r = await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] }));
     const v = r.violations.map(x => `${x.id}(${x.nodes.length}): ${x.nodes.slice(0,3).map(n => n.target.join(' ')).join(' | ')}`);
     ok(!v.length, `${pg} ${w} ${scheme}: axe ${v.join('; ')}`);
     const small = await p.evaluate(() => Array.from(document.querySelectorAll('button, .btn, .nav a, .drawer a, .foot a, input, summary, .ask-chip')).filter(e => {
       const r = e.getBoundingClientRect(); if (!r.width || e.closest('[hidden]') || e.closest('.hp')) return false;
-      if (e.type === 'checkbox') return false;   // label is the target
+      if (e.type === 'checkbox' || e.type === 'radio') return false;   // label is the target
       return r.height < 44 || (e.tagName === 'BUTTON' && r.width < 44);
     }).map(e => (e.className || e.tagName) + ':' + (e.textContent || e.id).trim().slice(0, 20) + ' ' + Math.round(e.getBoundingClientRect().height)));
     ok(!small.length, `${pg} ${w} ${scheme}: touch targets ${small.join(', ')}`);
@@ -138,6 +143,26 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m); console.log((c ?
     await p.context().close();
   }
   // reduced motion
+  { // buy page: estimate, plan buttons, order form, payment details
+    const p = await page(375, 'light', { locale: 'en-NG' });
+    await p.goto('http://localhost:8099/buy.html'); await p.waitForTimeout(700);
+    ok(await p.evaluate(() => document.getElementById('cur').value === 'NGN' && /NGN|₦/.test(document.getElementById('conv-out').textContent)), 'buy: currency guessed from locale, estimate shown');
+    ok(await p.evaluate(() => !document.querySelector('.local-est[data-usd="299"]').hidden), 'buy: estimate under the price');
+    await p.click('[data-choose="Academic"]'); await p.waitForTimeout(600);
+    ok(await p.evaluate(() => document.querySelector('input[name=plan]:checked').value === 'Academic' && document.getElementById('ord-org').required && document.getElementById('ord-go').textContent === 'Request my free key'), 'buy: Academic button sets plan, school required');
+    await p.click('#ord-go');
+    ok(await p.evaluate(() => ['ord-name','ord-email','ord-org','ord-ok'].every(id => document.getElementById(id).getAttribute('aria-invalid') === 'true')), 'buy: errors on every missing field');
+    await p.check('input[name=plan][value="Personal"]');
+    await p.fill('#ord-name', 'Ada Test'); await p.fill('#ord-email', 'ada@example.com'); await p.check('#ord-ok');
+    await p.waitForTimeout(2600);
+    await p.click('#ord-go'); await p.waitForTimeout(900);
+    ok(lastOrder && lastOrder.plan === 'Personal' && lastOrder.terms === true && lastOrder.token === 'tok', 'buy: order sent with plan, terms and Turnstile token');
+    ok(await p.evaluate(() => !document.getElementById('paid').hidden && document.getElementById('order').hidden && document.getElementById('pay-ref').textContent === 'PF-ABC234' && /299/.test(document.getElementById('pay-amount').textContent) && document.querySelectorAll('#pay-bank dt').length === 3), 'buy: reference, amount and bank details shown');
+    await p.addScriptTag({ content: axe });
+    const r = await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] }));
+    ok(!r.violations.length, 'buy after order: axe ' + r.violations.map(v => v.id).join(', '));
+    ok(!p._errors.length, 'buy: console ' + p._errors.join(' / '));
+  }
   {
     const p = await page(1280, 'light', { reducedMotion: 'reduce' });
     await p.goto('http://localhost:8099/index.html');
