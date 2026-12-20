@@ -1,4 +1,5 @@
 /* PathForge CAM website - Design B styles (v4 look: steel hero band, cards, mono labels) */
+[hidden] { display: none !important; }
 /* Layout: machine-shop signage. One live cutting simulation is the bold element;
    everything else is ruled, quiet and left-aligned. */
 :root {
