@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buy a licence | PathForge CAM</title>
+<meta name="description" content="PathForge CAM prices: Academic free, Personal $299, Business $800. One payment, every feature, 14-day free trial. Pay by bank transfer in US dollars from any country.">
+<meta property="og:title" content="PathForge CAM - Cut it on screen first">
+<meta property="og:description" content="G-code for 3-axis mills and routers, checked on a virtual block before you cut.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="fonts.js" async></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="head" id="head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="PathForge CAM home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 18V8h7a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="var(--signal)" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      PathForge CAM
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="wide" href="index.html#whatsnew">What's new</a>
+      <a class="wide" href="index.html#player">Live demo</a>
+      <a class="wide" href="features.html">Features</a>
+      <a class="wide" href="docs.html">Docs</a>
+      <a class="wide" href="changelog.html">Changelog</a>
+      <a class="wide" href="buy.html" aria-current="page">Pricing</a>
+      <a class="btn sm" href="index.html#download">Download free</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="drawer-top">
+    <span class="drawer-title" aria-hidden="true">Menu</span>
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Menu links">
+    <a href="index.html">Home</a>
+    <a href="index.html#whatsnew">What's new in 4.7</a>
+    <a href="index.html#player">Live G-code demo</a>
+    <a href="features.html">Features</a>
+    <a href="docs.html">Docs and guides</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="showcase.html">Showcase</a>
+    <a href="buy.html" aria-current="page">Pricing and buying</a>
+    <a href="index.html#download">Download</a>
+    <a href="index.html#updates">Update emails</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="about.html">About</a>
+    <a class="btn" href="index.html#download">Download free</a>
+  </nav>
+</div>
+
+<main id="top" tabindex="-1">
+  <section class="buy-hero">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Pricing</p>
+        <h1>One payment. Every feature.</h1>
+        <p class="lede">Try PathForge CAM free for 14 days first. When you're happy, choose a licence. Prices are in US dollars and you pay once, by bank transfer, from any country.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h2>Academic</h2>
+          <p class="price">$0 <small>1 year, renewable</small></p>
+          <ul><li>Students and teachers</li><li>Learning and teaching only, no paid work</li><li>Every feature</li></ul>
+          <button class="btn line" type="button" data-choose="Academic">Request a free key</button>
+        </div>
+        <div class="plan main">
+          <span class="tag">Most popular</span>
+          <h2>Personal</h2>
+          <p class="price">$299 <small>one time</small></p>
+          <p class="small muted local-est" data-usd="299" hidden></p>
+          <ul><li>One person, your own projects</li><li>Use on 2 of your computers</li><li>Every feature, 12 months of free updates</li></ul>
+          <button class="btn" type="button" data-choose="Personal">Buy Personal</button>
+        </div>
+        <div class="plan">
+          <h2>Business</h2>
+          <p class="price">$800 <small>one time, per seat</small></p>
+          <p class="small muted local-est" data-usd="800" hidden></p>
+          <ul><li>Companies and paid jobs</li><li>Invoice with your company name</li><li>Every feature, 12 months of free updates, priority help</li></ul>
+          <button class="btn line" type="button" data-choose="Business">Buy Business</button>
+        </div>
+      </div>
+      <p class="small muted mt-08">The key never stops working for the version you bought. Not sure yet? <a href="index.html#download">Download the free 14-day trial</a>.</p>
+    </div>
+  </section>
+
+  <section id="how-to-pay">
+    <div class="wrap split">
+      <div class="sec-head">
+        <p class="eyebrow">How paying works</p>
+        <h2>Bank transfer in US dollars</h2>
+        <p class="lede">Simple and safe: no card details on this website.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Send the order form below.</b> You get an order reference, like PF-7KM3QX, and our bank details.</li>
+        <li><b>Transfer the price in US dollars</b> from your bank, with the order reference in the payment description. If your account is in another currency, your bank converts it automatically when you send. Ask for an international (SWIFT) transfer in USD and choose "OUR" charges so the full price arrives.</li>
+        <li><b>We email your licence key</b> within 1 working day after the money arrives.</li>
+        <li><b>In PathForge CAM:</b> Help &gt; Licence..., paste the key, click Activate. Done. It works offline.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="local-price">
+    <div class="wrap split">
+      <div class="sec-head">
+        <p class="eyebrow">Your money</p>
+        <h2>About how much in your currency?</h2>
+        <p class="lede">You always pay the US dollar price. This is only an estimate at today's rate; your bank's own rate and fees decide the exact amount.</p>
+      </div>
+      <div class="card-box conv">
+        <div class="f"><label for="cur">Your currency</label><select id="cur"><option value="">Choose...</option></select></div>
+        <p class="conv-out" id="conv-out" aria-live="polite">Choose your currency to see an estimate.</p>
+        <p class="small muted" id="conv-time"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap split">
+      <div class="sec-head">
+        <p class="eyebrow">Order</p>
+        <h2>Order your licence</h2>
+        <p class="lede">The key is made for the name and email you enter here. Questions first? Message us on WhatsApp.</p>
+      </div>
+      <form class="form js-order" id="ord" novalidate>
+        <p class="small muted req-note"><span class="req" aria-hidden="true">*</span> Required</p>
+        <fieldset class="plan-pick">
+          <legend>Plan <span class="req" aria-hidden="true">*</span></legend>
+          <label><input type="radio" name="plan" value="Personal" checked> Personal - $299</label>
+          <label><input type="radio" name="plan" value="Business"> Business - $800</label>
+          <label><input type="radio" name="plan" value="Academic"> Academic - free</label>
+        </fieldset>
+        <div class="two">
+          <div class="f"><label for="ord-name">Name on the licence <span class="req" aria-hidden="true">*</span></label><input id="ord-name" name="name" required type="text" autocomplete="name" maxlength="120"></div>
+          <div class="f"><label for="ord-email">Email for the key <span class="req" aria-hidden="true">*</span></label><input id="ord-email" name="email" required type="email" autocomplete="email" maxlength="200"></div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="ord-country">Country</label><input id="ord-country" name="country" type="text" autocomplete="country-name" maxlength="80"></div>
+          <div class="f"><label for="ord-org" id="ord-org-label">Company (optional)</label><input id="ord-org" name="organisation" type="text" autocomplete="organization" maxlength="160"></div>
+        </div>
+        <div class="f"><label for="ord-machine">Your machine (optional)</label><input id="ord-machine" name="machine" type="text" maxlength="120" placeholder="For example: Tormach 770, GRBL router"></div>
+        <div class="f"><label for="ord-note">Anything else? (optional)</label><textarea id="ord-note" name="note" rows="3" maxlength="600" placeholder="For example: invoice address, VAT number, or for Academic: your course and a school email"></textarea></div>
+        <label class="consent" for="ord-ok"><input id="ord-ok" name="terms" type="checkbox" required> <span>I accept the <a href="terms.html">terms</a> and the <a href="refund.html">14-day refund policy</a>. <span class="req" aria-hidden="true">*</span></span></label>
+        <div class="hp" aria-hidden="true"><label for="ord-company">Company name</label><input id="ord-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="turnstile-slot"></div>
+        <div><button class="btn" type="submit" id="ord-go">Send order</button></div>
+        <p class="notice" id="ord-msg" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="paid" hidden>
+    <div class="wrap">
+      <div class="card-box paybox" tabindex="-1" id="paybox">
+        <p class="eyebrow">Order received</p>
+        <h2>Your order reference: <span class="mono" id="pay-ref"></span></h2>
+        <div id="pay-money">
+          <p>Please transfer <b id="pay-amount"></b> to the account below. Put <b class="mono js-ref"></b> in the payment description, so we know it's you.</p>
+          <dl class="bank" id="pay-bank"></dl>
+          <p class="notice" id="pay-nobank" hidden>We'll send our bank details to your email and WhatsApp within a few hours, with your order reference.</p>
+          <p class="small muted">Send from any bank. If your account isn't in US dollars, your bank converts the money when you send it. Choose "OUR" charges so the full price arrives. After paying, you can send a photo of the transfer receipt on WhatsApp to speed things up.</p>
+        </div>
+        <div id="pay-free" hidden>
+          <p>Thank you. We check Academic requests by hand and email your free key within 2 working days. If we need proof that you study or teach (a student card or school email), we'll ask.</p>
+        </div>
+        <p><button class="btn line" type="button" id="pay-copy">Copy the details</button> <a class="btn line js-wa-order" href="#" target="_blank" rel="noopener" hidden>Message us on WhatsApp</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Questions</p><h2>Before you buy</h2></div>
+      <div class="faq">
+        <details><summary>Can I try it first?</summary><p>Yes. Every feature works free for 14 days, no account or card needed. After the trial you can still open parts and play G-code; the key turns G-code generation back on.</p></details>
+        <details><summary>Why bank transfer only?</summary><p>For now it is the one method that works from every country. Card and other payment methods will come later. You never type card details on this website.</p></details>
+        <details><summary>My money isn't in US dollars. What do I do?</summary><p>Just send the US dollar price from your bank. Your bank converts your money automatically when you make the international transfer. The estimate above shows roughly how much that is today.</p></details>
+        <details><summary>How fast do I get the key?</summary><p>Within 1 working day after the transfer arrives. International transfers usually take 1 to 3 working days.</p></details>
+        <details><summary>What if it doesn't work for my machine?</summary><p>Ask within 14 days and you get your money back. See the <a href="refund.html">refund policy</a>.</p></details>
+        <details><summary>Is the licence a subscription?</summary><p>No. You pay once and the key never stops working for the version you bought, with 12 months of free updates included. The Academic key is free for a year and you can renew it.</p></details>
+        <details><summary>Do I need the internet for the licence?</summary><p>No. The key is checked on your computer, offline.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 18V8h7a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="var(--signal)" stroke-width="2.4" stroke-linejoin="round"/></svg> PathForge CAM</a>
+        <p>CAM for 3-axis mills and routers. Every program is cut on a virtual block before it reaches your machine.</p>
+        <p id="wa-line">WhatsApp: <b id="wa"></b></p>
+      </div>
+      <div><h2>Product</h2><ul><li><a href="index.html#whatsnew">What's new</a></li><li><a href="features.html">Features</a></li><li><a href="index.html#player">Live demo</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="buy.html">Pricing</a></li><li><a href="index.html#download">Download</a></li></ul></div>
+      <div><h2>Learn</h2><ul><li><a href="docs.html">Docs and guides</a></li><li><a href="docs.html#start">Getting started</a></li><li><a href="docs.html#first-cut">First cut checklist</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#testpack">Free STL test pack</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="showcase.html">Showcase</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund.html">Refund policy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 PathForge CAM</span>
+      <span>Free beta until 31 January 2027</span>
+    </div>
+  </div>
+</footer>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="site-config.js" defer></script>
+<script src="site.js" defer></script>
+<script src="buy.js" defer></script>
+<script src="assistant-kb.js" defer></script>
+<script src="assistant.js" defer></script>
+</body>
+</html>

@@ -98,9 +98,19 @@
     mark();
   }
 
-  /* ---------- WhatsApp number in the footer ---------- */
+  /* ---------- WhatsApp number in the footer + chat button ---------- */
   var waLine = $("wa-line"), waNum = $("wa");
   if (waLine && waNum) { if (wa) waNum.textContent = "+" + wa; else waLine.hidden = true; }
+  if (wa && !document.querySelector(".wa-float")) {
+    var waBtn = document.createElement("a");
+    waBtn.className = "wa-float";
+    waBtn.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hello PathForge, I have a question about PathForge CAM.");
+    waBtn.target = "_blank"; waBtn.rel = "noopener";
+    waBtn.setAttribute("aria-label", "Chat with us on WhatsApp");
+    waBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span>WhatsApp</span>';
+    waBtn.addEventListener("click", function () { if (window.va) window.va("event", { name: "whatsapp" }); });
+    document.body.appendChild(waBtn);
+  }
 
   /* ---------- prices in naira ---------- */
   var rate = Number(cfg.ngnPerUsd || 0);
@@ -207,6 +217,7 @@
 
   /* ---------- Cloudflare Turnstile (spam protection) ---------- */
   var forms = Array.prototype.slice.call(document.querySelectorAll("form.js-signup"));
+  var tsForms = Array.prototype.slice.call(document.querySelectorAll("form.js-signup, form.js-order"));
   var siteKey = String(cfg.turnstileSiteKey || "");
   // If the check can't load (ad blocker, VPN, weak connection), visitors are NOT locked out:
   // the form explains what to try and uses the WhatsApp / direct-download fallback instead.
@@ -222,9 +233,9 @@
       slot.appendChild(p);
     }
   }
-  if (siteKey && forms.length) {
+  if (siteKey && tsForms.length) {
     window.pfTurnstileReady = function () {
-      forms.forEach(function (f) {
+      tsForms.forEach(function (f) {
         var slot = f.querySelector(".turnstile-slot");
         if (!slot || !window.turnstile) { tsFailed(f); return; }
         try {
@@ -242,9 +253,9 @@
     var ts = document.createElement("script");
     ts.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=pfTurnstileReady";
     ts.async = true; ts.defer = true;
-    ts.onerror = function () { forms.forEach(tsFailed); };             // blocked or offline
+    ts.onerror = function () { tsForms.forEach(tsFailed); };             // blocked or offline
     document.head.appendChild(ts);
-    setTimeout(function () { if (!window.turnstile) forms.forEach(tsFailed); }, 10000);
+    setTimeout(function () { if (!window.turnstile) tsForms.forEach(tsFailed); }, 10000);
   }
 
   /* ---------- sign-up forms ---------- */
