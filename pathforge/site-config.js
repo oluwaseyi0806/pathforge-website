@@ -48,11 +48,11 @@ window.PATHFORGE_CONFIG = {
   // The installer (PathForgeCAM_Setup.exe). When installerUrl is set, the big button
   // downloads the installer and a small link offers the zip. Paste the code from
   // PathForgeCAM_Setup.exe.sha256.txt (only the long letters-and-numbers part).
-  installerUrl: "https://github.com/oluwaseyi0806/pathforge-website/releases/latest/download/PathForgeCAM_Setup.exe",
+  installerUrl: "",          // set to .../releases/latest/download/PathForgeCAM_Setup.exe once the installer is uploaded
   installerSizeMb: 0,
   installerSha256: "",
-  downloadSizeMb: 70,         // e.g. 95 - shown on the button; 0 hides it
-  downloadSha256: "",          // 5.0: paste from PathForgeCAM_Windows.zip.sha256.txt
+  downloadSizeMb: 68,         // e.g. 95 - shown on the button; 0 hides it
+  downloadSha256: "FEC177B0F9C70F448C90EA7DF4D79A4FD32C70E7083C6737CBEBA5EFC18D0AD7",
 
   // Visitor statistics. Turn on in Vercel first (guide part H), then set true.
   vercelAnalytics: false
