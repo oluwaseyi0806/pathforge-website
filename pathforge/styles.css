@@ -629,3 +629,5 @@ textarea:focus { outline: none; border-color: var(--signal); box-shadow: 0 0 0 3
 .wa-float:hover, .wa-float:focus-visible { background: #156B3E; color: #fff; }
 @media (max-width: 520px) { .wa-float span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .wa-float { padding: 0 .8rem; } }
 @media print { .wa-float { display: none; } }
+.dl-alt { display: inline-block; margin-left: .8rem; font-size: var(--s-1); }
+@media (max-width: 520px) { .dl-alt { display: block; margin: .6rem 0 0; } }

@@ -166,13 +166,16 @@
     document.querySelectorAll(".dl-ready").forEach(function (el) { el.hidden = !ready; });
     document.querySelectorAll(".dl-soon").forEach(function (el) { el.hidden = ready; });
     if (cfg.downloadVersion && $("dl-ver")) $("dl-ver").textContent = cfg.downloadVersion;
+    var setup = /^https:\/\//.test(String(cfg.installerUrl || ""));
     if (ready && $("dl-btn")) {
-      $("dl-btn").href = cfg.downloadUrl;
-      var mb = Number(cfg.downloadSizeMb || 0);
+      $("dl-btn").href = setup ? cfg.installerUrl : cfg.downloadUrl;
+      if (setup && $("dl-zip")) { $("dl-zip").href = cfg.downloadUrl; $("dl-zip").hidden = false; }
+      if (setup && $("dl-file")) $("dl-file").textContent = "PathForgeCAM_Setup.exe";
+      var mb = Number((setup ? cfg.installerSizeMb : 0) || cfg.downloadSizeMb || 0);
       $("dl-btn").textContent = "Download for Windows" + (mb > 0 ? " (" + mb + " MB)" : "");
       $("dl-btn").addEventListener("click", function () { if (window.va) window.va("event", { name: "download" }); });
     }
-    var hash = String(cfg.downloadSha256 || "").replace(/[^0-9a-fA-F]/g, "").toUpperCase();
+    var hash = String((setup ? cfg.installerSha256 : "") || cfg.downloadSha256 || "").replace(/[^0-9a-fA-F]/g, "").toUpperCase();
     if (ready && hash.length === 64) {
       document.querySelectorAll(".js-hash").forEach(function (el) { el.textContent = hash; });
       document.querySelectorAll(".js-hash-wrap").forEach(function (el) { el.hidden = false; });
