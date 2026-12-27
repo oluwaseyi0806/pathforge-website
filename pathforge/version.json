@@ -1,0 +1,11 @@
+{
+  "version": "5.1",
+  "url": "https://pathforge-website.vercel.app/#download",
+  "notes": [
+    "Setup sheet for the operator: picture, zero, tools, stickout, run time",
+    "Toolpath playback in the preview",
+    "Perspective or flat view, clickable X/Y/Z marker, keyboard shortcuts",
+    "New machines: LinuxCNC, Fanuc 0i, MASSO G3",
+    "Undo / redo for part rotations"
+  ]
+}

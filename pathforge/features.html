@@ -76,7 +76,7 @@
   <section>
   <div class="wrap">
     <div class="feat reveal">
-      <div class="feat-copy"><p class="eyebrow">Safety check</p><h2>Every program is cut on a virtual block first</h2><p class="muted">After making the G-code, PathForge reads the finished file exactly like your controller will and cuts it on a block made of 0.1 mm squares. You can only save normally when it says PASSED.</p><ul><li><b>Gouges</b>: any cut into the part, to the thousandth of a millimetre</li><li><b>Rapid crashes</b>: G0 moves through stock that is still there</li><li><b>Too deep</b>: moves below the part, into the vise or table</li><li><b>Overloads</b>: the tool buried deep and wide, the cut that snaps end mills</li><li><b>Clamp zones</b>: any move into a clamp or vise jaw you marked</li><li>Models the real tool shape for every tool, every arc and every drilling cycle</li></ul></div>
+      <div class="feat-copy"><p class="eyebrow">Safety check</p><h2>Every program is cut on a virtual block first</h2><p class="muted">After making the G-code, PathForge reads the finished file exactly like your controller will and cuts it on a block made of 0.1 mm squares. You can only save normally when it says PASSED.</p><ul><li><b>Gouges</b>: any cut into the part, to the thousandth of a millimetre</li><li><b>Rapid crashes</b>: G0 moves through stock that is still there</li><li><b>Too deep</b>: moves below the part, into the vise or table</li><li><b>Overloads</b>: the tool buried deep and wide, the cut that snaps end mills</li><li><b>Clamp zones</b>: any move into a clamp or vise jaw you marked</li><li>Models the real tool shape for every tool, every arc and every drilling cycle</li><li><b>Playback</b>: watch the tool cut the part move by move <span class="tag-new">NEW</span></li><li><b>Setup sheet</b>: one printable page for the operator with the picture, zero, every tool's stickout, depth, speed and feed, run time and the check result <span class="tag-new">NEW</span></li></ul></div>
       <figure class="feat-media"><img src="screenshots/v51-check.webp" srcset="screenshots/v51-check-800.webp 800w, screenshots/v51-check.webp 1200w" sizes="(max-width: 860px) 100vw, 640px" width="1200" height="760" alt="PathForge CAM preview window: the toolpath of a bracket in 3D with a playback slider, and a green PASSED - safe to run report on the right" loading="lazy" decoding="async"></figure>
     </div>
     <div class="feat reveal">
@@ -130,6 +130,9 @@ G80</pre><figcaption>Real drilling code from the demo bracket (Tormach). GRBL ge
         <tr><th scope="row">Haas VF-2</th><td>NGC control. T M6 with G43 H, G81/G83, G2/G3</td></tr>
         <tr><th scope="row">GRBL 1.1</th><td>Routers and hobby mills. Stop + message for tool changes, drilling written out</td></tr>
         <tr><th scope="row">Mach3 / Mach4</th><td>Mills and routers. T M6 with G43 H, G81/G83, G2/G3</td></tr>
+        <tr><th scope="row">LinuxCNC</th><td>Mills (Probotix, Sherline and DIY). T M6 with G43 H, G81/G83, G2/G3, ends with M2</td></tr>
+        <tr><th scope="row">Fanuc 0i / 30i</th><td>Generic VMCs. O-number, G53 home, G43 H01-style offsets, decimal point on every number</td></tr>
+        <tr><th scope="row">MASSO G3</th><td>Routers and mills. T M6 with G43 H, G81/G83, G2/G3</td></tr>
       </tbody></table></div>
     </div>
   </div>
