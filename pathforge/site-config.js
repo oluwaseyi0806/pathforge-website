@@ -23,8 +23,9 @@ window.PATHFORGE_CONFIG = {
   // "screenshots" folder, then list them here, for example:
   //   { src: "screenshots/main-window.png", caption: "The main window" },
   screenshots: [
-    { src: "screenshots/v46-main.webp", small: "screenshots/v46-main-800.webp", w: 1300, h: 890, caption: "Import an STL and see it in G-code coordinates, with the stock and X0 Y0 Z0" },
+    { src: "screenshots/v51-main.webp", small: "screenshots/v51-main-800.webp", w: 1300, h: 857, caption: "Import an STL and see it in true 3D perspective, in G-code coordinates, with the stock and X0 Y0 Z0" },
     { src: "screenshots/v46-check.webp", small: "screenshots/v46-check-800.webp", w: 1200, h: 760, caption: "Every program is checked on a virtual block before you save it: two end mills and a drill, PASSED" },
+    { src: "screenshots/v51-check.webp", small: "screenshots/v51-check-800.webp", w: 1200, h: 760, caption: "Play the toolpath move by move, then save only when the check says PASSED" },
     { src: "screenshots/v46-player.webp", small: "screenshots/v46-player-800.webp", w: 1200, h: 740, caption: "The G-code player: watch the material come off, line by line" },
     { src: "screenshots/v46-tool-library.webp", w: 900, h: 560, caption: "Tool library with feeds and speeds by material" },
   ],

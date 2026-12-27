@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PathForge admin</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="bar">
+  <strong>PathForge admin</strong>
+  <span id="who" class="muted"></span>
+  <button id="refresh" type="button" hidden>Refresh</button>
+  <button id="logout" type="button" hidden>Lock</button>
+</header>
+
+<main>
+  <section id="login" class="card narrow">
+    <h1>Owner sign-in</h1>
+    <p class="muted">Type the admin password you saved in Vercel as <code>ADMIN_TOKEN</code>.
+       It is kept only in this browser tab and is forgotten when you close it.</p>
+    <form id="login-form">
+      <label for="token">Admin password</label>
+      <input id="token" type="password" autocomplete="current-password" required minlength="24">
+      <button type="submit">Open</button>
+    </form>
+    <p id="login-msg" class="msg" role="alert"></p>
+  </section>
+
+  <div id="app" hidden>
+    <p id="msg" class="msg" role="status"></p>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="card">
+      <div class="head">
+        <h2>Orders</h2>
+        <input id="order-filter" type="search" placeholder="Search name, email or PF-...">
+      </div>
+      <p class="muted">When the bank transfer arrives: make the key with <code>make_licence.bat</code>, email it,
+         then press <b>Key sent</b> and type the key id (6 letters, from issued_keys.csv).</p>
+      <div class="scroll"><table id="orders"><thead><tr>
+        <th>Date</th><th>Ref</th><th>Plan</th><th>USD</th><th>Customer</th><th>Country</th><th>Status</th><th>Key</th><th></th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>Licence keys and PCs</h2>
+        <input id="key-filter" type="search" placeholder="Search key id, name or PC...">
+      </div>
+      <p class="muted">Each row is one licence key. <b>Block</b> after a refund (the program stops within a month,
+         or at once on its next activation). <b>PCs</b> lets one customer use more computers.
+         <b>Free</b> removes a PC so the customer can move to a new one.</p>
+      <div id="keys"></div>
+    </section>
+  </div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
