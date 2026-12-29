@@ -38,14 +38,14 @@ window.PATHFORGE_CONFIG = {
 
   // VirusTotal: scan PathForgeCAM_Windows.zip at virustotal.com, then paste the report
   // link here (it starts with https://www.virustotal.com/). Leave "" to hide the link.
-  virusTotalUrl: "",          // 5.0: scan the new zip at virustotal.com and paste the report link
+  virusTotalUrl: "",          // 5.1: scan the new zip at virustotal.com and paste the report link
 
   // FREE DOWNLOAD (see RELEASE_GUIDE.md in the software folder).
   // Set downloadReady to true once the zip is uploaded to the GitHub release,
   // and paste the code from PathForgeCAM_Windows.zip.sha256.txt.
   downloadReady: true,
   downloadUrl: "https://github.com/oluwaseyi0806/pathforge-website/releases/latest/download/PathForgeCAM_Windows.zip",
-  downloadVersion: "5.0",
+  downloadVersion: "5.1",
   // The installer (PathForgeCAM_Setup.exe). When installerUrl is set, the big button
   // downloads the installer and a small link offers the zip. Paste the code from
   // PathForgeCAM_Setup.exe.sha256.txt (only the long letters-and-numbers part).
@@ -53,7 +53,7 @@ window.PATHFORGE_CONFIG = {
   installerSizeMb: 0,
   installerSha256: "",
   downloadSizeMb: 68,         // e.g. 95 - shown on the button; 0 hides it
-  downloadSha256: "FEC177B0F9C70F448C90EA7DF4D79A4FD32C70E7083C6737CBEBA5EFC18D0AD7",
+  downloadSha256: "A7828F7F5E304E9D5774744BFC3788E8A3CD29398DF048082B45505A02CF4E44",
 
   // Visitor statistics. Turn on in Vercel first (guide part H), then set true.
   vercelAnalytics: false
